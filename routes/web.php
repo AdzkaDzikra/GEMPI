@@ -57,6 +57,10 @@ Route::middleware(['auth', 'role:kaprodi'])->prefix('kaprodi')->name('kaprodi.')
 
 Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
     Route::get('/dashboard', fn () => view('mahasiswa.dashboard'))->name('dashboard');
+
+    Route::resource('prestasi', \App\Http\Controllers\Mahasiswa\PrestasiController::class)
+        ->except('show')
+        ->parameters(['prestasi' => 'prestasi']);
 });
 
 require __DIR__.'/auth.php';
