@@ -7,7 +7,7 @@
         <div class="max-w-7xl mx-auto sm:px-6 lg:px-8 space-y-6">
 
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
-                @foreach ([['Total Pengguna', 0], ['Kategori Prestasi', 0], ['Tingkat Kejuaraan', 0], ['Pengumuman', 0]] as [$label, $angka])
+               @foreach ([['Total Pengguna', $totalPengguna], ['Kategori Prestasi', $totalKategori], ['Tingkat Kejuaraan', $totalTingkat], ['Pengumuman', $totalPengumuman]] as [$label, $angka])
                     <div class="bg-white shadow-sm sm:rounded-lg p-5">
                         <div class="text-sm text-gray-500">{{ $label }}</div>
                         <div class="text-3xl font-bold text-gray-800">{{ $angka }}</div>
@@ -20,8 +20,8 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <a href="#" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Pengguna & Mahasiswa</a>
                     <a href="{{ route('admin.kategori.index') }}" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Kategori Prestasi</a>
-                    <a href="#" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Tingkat Kejuaraan</a>
-                    <a href="#" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Pengumuman</a>
+                    <a href="{{ route('admin.tingkat.index') }}" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Tingkat Kejuaraan</a>
+                    <a href="{{ route('admin.pengumuman.index') }}" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Pengumuman</a>
                     <a href="#" class="border rounded-lg p-4 hover:bg-gray-50">Rekapitulasi Prestasi</a>
                     <a href="#" class="border rounded-lg p-4 hover:bg-gray-50">Ekspor Laporan (PDF/Excel)</a>
                 </div>

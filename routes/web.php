@@ -23,7 +23,12 @@ Route::middleware('auth')->group(function () {
 });
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
-    Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
+     Route::get('/dashboard', fn () => view('admin.dashboard', [
+        'totalPengguna'   => \App\Models\User::count(),
+        'totalKategori'   => \App\Models\KategoriPrestasi::count(),
+        'totalTingkat'    => \App\Models\TingkatKejuaraan::count(),
+        'totalPengumuman' => \App\Models\Pengumuman::count(),
+    ]))->name('dashboard');
 
     Route::resource('kategori', \App\Http\Controllers\Admin\KategoriPrestasiController::class)
             ->except('show')
@@ -31,6 +36,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('tingkat', \App\Http\Controllers\Admin\TingkatKejuaraanController::class)
             ->except('show')
             ->parameters(['tingkat' => 'tingkat']);
+    Route::resource('pengumuman', \App\Http\Controllers\Admin\PengumumanController::class)
+        ->except('show')
+        ->parameters(['pengumuman' => 'pengumuman']);
 });
 
 Route::middleware(['auth', 'role:pembina'])->prefix('pembina')->name('pembina.')->group(function () {
