@@ -1,3 +1,40 @@
+@php
+    $role = auth()->user()->role;
+
+    // Format: [label, nama route, pola route aktif]
+    $menus = [
+        'admin' => [
+            ['Dashboard',  'admin.dashboard',          'admin.dashboard'],
+            ['Pengguna',   'admin.pengguna.index',     'admin.pengguna.*'],
+            ['Mahasiswa',  'admin.mahasiswa.index',    'admin.mahasiswa.*'],
+            ['Kategori',   'admin.kategori.index',     'admin.kategori.*'],
+            ['Tingkat',    'admin.tingkat.index',      'admin.tingkat.*'],
+            ['Pengumuman', 'admin.pengumuman.index',   'admin.pengumuman.*'],
+        ],
+        'mahasiswa' => [
+            ['Dashboard',        'mahasiswa.dashboard',        'mahasiswa.dashboard'],
+            ['Prestasi Saya',    'mahasiswa.prestasi.index',   'mahasiswa.prestasi.*'],
+            ['Lapor Prestasi',   'mahasiswa.prestasi.create',  'mahasiswa.prestasi.create'],
+        ],
+        'pembina' => [
+            ['Dashboard',  'pembina.dashboard',         'pembina.dashboard'],
+            ['Verifikasi', 'pembina.verifikasi.index',  'pembina.verifikasi.*'],
+            ['Riwayat',    'pembina.riwayat',           'pembina.riwayat'],
+        ],
+        'kaprodi' => [
+            ['Dashboard', 'kaprodi.dashboard', 'kaprodi.dashboard'],
+            ['Rekap',     'kaprodi.rekap',     'kaprodi.rekap'],
+            ['Ekspor',    'kaprodi.ekspor',    'kaprodi.ekspor'],
+        ],
+    ];
+
+    $menu = collect($menus[$role] ?? $menus['mahasiswa'])->map(fn ($m) => [
+        'label'  => $m[0],
+        'url'    => \Illuminate\Support\Facades\Route::has($m[1]) ? route($m[1]) : '#',
+        'active' => \Illuminate\Support\Facades\Route::has($m[1]) && request()->routeIs($m[2]),
+    ]);
+@endphp
+
 <nav x-data="{ open: false }" class="bg-white border-b border-gray-100">
     <!-- Primary Navigation Menu -->
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
@@ -11,19 +48,25 @@
                 </div>
 
                 <!-- Navigation Links -->
-                <div class="hidden space-x-8 sm:-my-px sm:ms-10 sm:flex">
-                    <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                        {{ __('Dashboard') }}
-                    </x-nav-link>
-                </div>
-            </div>
+<div class="hidden space-x-6 sm:-my-px sm:ms-10 sm:flex">
+    @foreach ($menu as $item)
+        <x-nav-link :href="$item['url']" :active="$item['active']">
+            {{ $item['label'] }}
+        </x-nav-link>
+    @endforeach
+</div>
 
             <!-- Settings Dropdown -->
             <div class="hidden sm:flex sm:items-center sm:ms-6">
                 <x-dropdown align="right" width="48">
                     <x-slot name="trigger">
                         <button class="inline-flex items-center px-3 py-2 border border-transparent text-sm leading-4 font-medium rounded-md text-gray-500 bg-white hover:text-gray-700 focus:outline-none transition ease-in-out duration-150">
-                            <div>{{ Auth::user()->name }}</div>
+                        
+                                                    <div>{{ Auth::user()->name }}
+                                <span class="ms-1 text-xs bg-indigo-100 text-indigo-700 px-2 py-0.5 rounded-full">
+                                    {{ ucfirst(Auth::user()->role) }}
+                                </span>
+                            </div>
 
                             <div class="ms-1">
                                 <svg class="fill-current h-4 w-4" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20">
@@ -64,13 +107,13 @@
         </div>
     </div>
 
-    <!-- Responsive Navigation Menu -->
-    <div :class="{'block': open, 'hidden': ! open}" class="hidden sm:hidden">
         <div class="pt-2 pb-3 space-y-1">
-            <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
-                {{ __('Dashboard') }}
-            </x-responsive-nav-link>
-        </div>
+    @foreach ($menu as $item)
+        <x-responsive-nav-link :href="$item['url']" :active="$item['active']">
+            {{ $item['label'] }}
+        </x-responsive-nav-link>
+    @endforeach
+</div>
 
         <!-- Responsive Settings Options -->
         <div class="pt-4 pb-1 border-t border-gray-200">
