@@ -24,6 +24,10 @@ Route::middleware('auth')->group(function () {
 
 Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
+
+    Route::resource('kategori', \App\Http\Controllers\Admin\KategoriPrestasiController::class)
+        ->except('show')
+        ->parameters(['kategori' => 'kategori']);
 });
 
 Route::middleware(['auth', 'role:pembina'])->prefix('pembina')->name('pembina.')->group(function () {

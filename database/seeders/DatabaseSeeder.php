@@ -5,6 +5,7 @@ namespace Database\Seeders;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use App\Models\KategoriPrestasi;
 
 class DatabaseSeeder extends Seeder
 {
@@ -27,6 +28,9 @@ class DatabaseSeeder extends Seeder
                     'email_verified_at' => now(),
                 ]
             );
+        }
+        foreach (['Akademik', 'Nonakademik', 'Pemrograman', 'Desain'] as $nama) {
+            KategoriPrestasi::firstOrCreate(['nama' => $nama]);
         }
     }
 }

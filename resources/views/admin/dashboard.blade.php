@@ -19,7 +19,7 @@
                 <h3 class="font-semibold text-gray-800 mb-4">Pengelolaan Data</h3>
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     <a href="#" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Pengguna & Mahasiswa</a>
-                    <a href="#" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Kategori Prestasi</a>
+                    <a href="{{ route('admin.kategori.index') }}" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Kategori Prestasi</a>
                     <a href="#" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Tingkat Kejuaraan</a>
                     <a href="#" class="border rounded-lg p-4 hover:bg-gray-50">Kelola Pengumuman</a>
                     <a href="#" class="border rounded-lg p-4 hover:bg-gray-50">Rekapitulasi Prestasi</a>
