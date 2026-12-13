@@ -45,6 +45,8 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('mahasiswa', \App\Http\Controllers\Admin\MahasiswaController::class)
         ->except('show')
         ->parameters(['mahasiswa' => 'mahasiswa']);
+    Route::get('rekap', [\App\Http\Controllers\Admin\RekapController::class, 'index'])->name('rekap');
+    Route::get('ekspor', [\App\Http\Controllers\Admin\RekapController::class, 'ekspor'])->name('ekspor');
 });
 
 Route::middleware(['auth', 'role:pembina'])->prefix('pembina')->name('pembina.')->group(function () {
