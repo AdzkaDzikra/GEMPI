@@ -39,6 +39,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::resource('pengumuman', \App\Http\Controllers\Admin\PengumumanController::class)
         ->except('show')
         ->parameters(['pengumuman' => 'pengumuman']);
+    Route::resource('pengguna', \App\Http\Controllers\Admin\PenggunaController::class)
+        ->except('show')
+        ->parameters(['pengguna' => 'pengguna']);
 });
 
 Route::middleware(['auth', 'role:pembina'])->prefix('pembina')->name('pembina.')->group(function () {
