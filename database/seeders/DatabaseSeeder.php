@@ -3,23 +3,30 @@
 namespace Database\Seeders;
 
 use App\Models\User;
-use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Hash;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
-    /**
-     * Seed the application's database.
-     */
     public function run(): void
     {
-        // User::factory(10)->create();
+        $akun = [
+            ['Admin GEMPI', 'admin@gempi.gpi',     'admin',     'AdminGempi#2026'],
+            ['Pembina',     'pembina@gempi.gpi',   'pembina',   'PembinaGempi#2026'],
+            ['Ketua Prodi', 'kaprodi@gempi.gpi',   'kaprodi',   'KaprodiGempi#2026'],
+            ['Mahasiswa',   'mahasiswa@gempi.gpi', 'mahasiswa', 'MhsGempi#2026'],
+        ];
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+        foreach ($akun as [$nama, $email, $role, $password]) {
+            User::updateOrCreate(
+                ['email' => $email],
+                [
+                    'name' => $nama,
+                    'password' => Hash::make($password),
+                    'role' => $role,
+                    'email_verified_at' => now(),
+                ]
+            );
+        }
     }
 }

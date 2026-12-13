@@ -1,7 +1,41 @@
 <?php
 
+use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('welcome');
 });
+
+Route::get('/dashboard', function () {
+     return match (auth()->user()->role) {
+        'admin'   => redirect()->route('admin.dashboard'),
+        'pembina' => redirect()->route('pembina.dashboard'),
+        'kaprodi' => redirect()->route('kaprodi.dashboard'),
+        default   => redirect()->route('mahasiswa.dashboard'),
+    };
+})->middleware(['auth'])->name('dashboard');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
+    Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
+
+Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->group(function () {
+    Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
+});
+
+Route::middleware(['auth', 'role:pembina'])->prefix('pembina')->name('pembina.')->group(function () {
+    Route::get('/dashboard', fn () => view('pembina.dashboard'))->name('dashboard');
+});
+
+Route::middleware(['auth', 'role:kaprodi'])->prefix('kaprodi')->name('kaprodi.')->group(function () {
+    Route::get('/dashboard', fn () => view('kaprodi.dashboard'))->name('dashboard');
+});
+
+Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
+    Route::get('/dashboard', fn () => view('mahasiswa.dashboard'))->name('dashboard');
+});
+
+require __DIR__.'/auth.php';
