@@ -26,8 +26,11 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
     Route::get('/dashboard', fn () => view('admin.dashboard'))->name('dashboard');
 
     Route::resource('kategori', \App\Http\Controllers\Admin\KategoriPrestasiController::class)
-        ->except('show')
-        ->parameters(['kategori' => 'kategori']);
+            ->except('show')
+            ->parameters(['kategori' => 'kategori']);
+    Route::resource('tingkat', \App\Http\Controllers\Admin\TingkatKejuaraanController::class)
+            ->except('show')
+            ->parameters(['tingkat' => 'tingkat']);
 });
 
 Route::middleware(['auth', 'role:pembina'])->prefix('pembina')->name('pembina.')->group(function () {
