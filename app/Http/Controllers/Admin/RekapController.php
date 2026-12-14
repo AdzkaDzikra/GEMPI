@@ -39,7 +39,14 @@ class RekapController extends Controller
             fclose($file);
         }, 'rekap-prestasi.csv');
     }
-
+    public function pdf(Request $request)
+    {
+        return \Barryvdh\DomPDF\Facade\Pdf::loadView('admin.rekap-pdf', [
+            'items' => $this->data($request),
+            'nim'   => Mahasiswa::pluck('nim', 'user_id'),
+        ])->setPaper('a4', 'landscape')->download('rekap-prestasi.pdf');
+    }
+    
     private function data(Request $request)
     {
         return Prestasi::with(['user', 'tingkat'])

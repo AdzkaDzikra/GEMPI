@@ -4,8 +4,14 @@ use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
-    return view('welcome');
-});
+    return view('beranda', [
+        'pengumuman' => \App\Models\Pengumuman::latest()->take(3)->get(),
+        'prestasi'   => \App\Models\Prestasi::with(['user', 'tingkat', 'kategori'])
+            ->where('status', 'disetujui')
+            ->orderByDesc('tanggal_lomba')
+            ->paginate(9),
+    ]);
+})->name('beranda');
 
 Route::get('/dashboard', function () {
      return match (auth()->user()->role) {
@@ -47,21 +53,39 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
         ->parameters(['mahasiswa' => 'mahasiswa']);
     Route::get('rekap', [\App\Http\Controllers\Admin\RekapController::class, 'index'])->name('rekap');
     Route::get('ekspor', [\App\Http\Controllers\Admin\RekapController::class, 'ekspor'])->name('ekspor');
+        Route::get('ekspor-pdf', [\App\Http\Controllers\Admin\RekapController::class, 'pdf'])->name('ekspor.pdf');
 });
 
 Route::middleware(['auth', 'role:pembina'])->prefix('pembina')->name('pembina.')->group(function () {
-    Route::get('/dashboard', fn () => view('pembina.dashboard'))->name('dashboard');
+       Route::get('/dashboard', function () {
+        $semua = \App\Models\Prestasi::with(['user', 'tingkat'])->latest()->get();
+
+        return view('pembina.dashboard', compact('semua'));
+    })->name('dashboard');
     Route::get('verifikasi', [\App\Http\Controllers\Pembina\VerifikasiController::class, 'index'])->name('verifikasi.index');
     Route::put('verifikasi/{prestasi}', [\App\Http\Controllers\Pembina\VerifikasiController::class, 'update'])->name('verifikasi.update');
     Route::get('riwayat', [\App\Http\Controllers\Pembina\VerifikasiController::class, 'riwayat'])->name('riwayat');
 });
 
 Route::middleware(['auth', 'role:kaprodi'])->prefix('kaprodi')->name('kaprodi.')->group(function () {
-    Route::get('/dashboard', fn () => view('kaprodi.dashboard'))->name('dashboard');
+        Route::get('/dashboard', function () {
+        $prestasi = \App\Models\Prestasi::with(['tingkat', 'kategori'])
+            ->where('status', 'disetujui')
+            ->get();
+
+        return view('kaprodi.dashboard', compact('prestasi'));
+    })->name('dashboard');
 });
 
 Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
-    Route::get('/dashboard', fn () => view('mahasiswa.dashboard'))->name('dashboard');
+        Route::get('/dashboard', function () {
+        $prestasi = \App\Models\Prestasi::with('tingkat')
+            ->where('user_id', auth()->id())
+            ->latest()
+            ->get();
+
+        return view('mahasiswa.dashboard', compact('prestasi'));
+    })->name('dashboard');
 
     Route::resource('prestasi', \App\Http\Controllers\Mahasiswa\PrestasiController::class)
         ->except('show')

@@ -44,7 +44,7 @@
 
                 <div>
                     <x-input-label for="tanggal_lomba" value="Tanggal Lomba" />
-                    <x-text-input id="tanggal_lomba" name="tanggal_lomba" type="date" class="mt-1 block w-full" :value="old('tanggal_lomba', $prestasi->tanggal_lomba)" />
+                    <x-text-input id="tanggal_lomba" name="tanggal_lomba" type="date" min="1900-01-01" max="{{ date('Y-m-d') }}" class="mt-1 block w-full" :value="old('tanggal_lomba', $prestasi->tanggal_lomba)" />
                 </div>
 
                 <div>

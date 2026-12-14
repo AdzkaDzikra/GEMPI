@@ -93,7 +93,7 @@ class PrestasiController extends Controller
             'tingkat_kejuaraan_id' => 'required|exists:tingkat_kejuaraans,id',
             'nama_lomba'           => 'required|string|max:150',
             'penyelenggara'        => 'required|string|max:150',
-            'tanggal_lomba'        => 'required|date|before_or_equal:today',
+            'tanggal_lomba'        => ['bail', 'required', 'regex:/^\d{4}-\d{2}-\d{2}$/', 'date', 'after_or_equal:1900-01-01', 'before_or_equal:today'],
             'juara'                => 'required|string|max:50',
             'pembimbing'           => 'nullable|string|max:100',
             'bukti'                => ($baru ? 'required' : 'nullable') . '|file|mimes:pdf,jpg,jpeg,png|max:2048',
