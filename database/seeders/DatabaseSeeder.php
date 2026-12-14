@@ -15,7 +15,6 @@ class DatabaseSeeder extends Seeder
             ['Admin GEMPI', 'admin@gempi.gpi',     'admin',     'AdminGempi#2026'],
             ['Pembina',     'pembina@gempi.gpi',   'pembina',   'PembinaGempi#2026'],
             ['Ketua Prodi', 'kaprodi@gempi.gpi',   'kaprodi',   'KaprodiGempi#2026'],
-            ['Mahasiswa',   'mahasiswa@gempi.gpi', 'mahasiswa', 'MhsGempi#2026'],
         ];
 
         foreach ($akun as [$nama, $email, $role, $password]) {
