@@ -51,6 +51,9 @@ class KategoriPrestasiController extends Controller
 
     public function destroy(KategoriPrestasi $kategori)
     {
+        if (\App\Models\Prestasi::where('kategori_prestasi_id', $kategori->id)->exists()) {
+        return back()->with('error', 'Kategori sudah dipakai, tidak bisa dihapus.');
+        }
         $kategori->delete();
 
         return redirect()->route('admin.kategori.index')

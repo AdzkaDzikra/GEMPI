@@ -48,6 +48,7 @@
                         <h3 class="font-semibold mt-3">{{ $item->juara }} - {{ $item->nama_lomba }}</h3>
                         <p class="text-sm text-gray-600 mt-1">{{ $item->user->name }}</p>
                         <p class="text-xs text-gray-400 mt-2">
+                            <a href="{{ route('bukti.show', $item) }}" class="text-sm text-indigo-600">Lihat QR Verifikasi</a>  
                             {{ $item->kategori->nama }} · {{ \Carbon\Carbon::parse($item->tanggal_lomba)->format('d-m-Y') }}
                         </p>
                     </div>

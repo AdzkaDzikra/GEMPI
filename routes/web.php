@@ -91,5 +91,6 @@ Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasi
         ->except('show')
         ->parameters(['prestasi' => 'prestasi']);
 });
-
+Route::get('bukti/{prestasi}', [\App\Http\Controllers\BuktiController::class, 'show'])->name('bukti.show');
+Route::get('bukti/{prestasi}/qr', [\App\Http\Controllers\BuktiController::class, 'qr'])->name('bukti.qr');
 require __DIR__.'/auth.php';

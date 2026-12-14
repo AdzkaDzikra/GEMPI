@@ -7,6 +7,9 @@
     </x-slot>
 
     <div class="py-12 max-w-4xl mx-auto px-4 space-y-4">
+        @if (session('error'))
+            <div class="bg-red-100 text-red-800 p-3 rounded-md text-sm">{{ session('error') }}</div>
+        @endif
         @if (session('success'))
             <div class="bg-green-100 text-green-800 p-3 rounded-md text-sm">{{ session('success') }}</div>
         @endif

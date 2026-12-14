@@ -46,6 +46,9 @@ class TingkatKejuaraanController extends Controller
 
     public function destroy(TingkatKejuaraan $tingkat)
     {
+        if (\App\Models\Prestasi::where('tingkat_kejuaraan_id', $tingkat->id)->exists()) {
+        return back()->with('error', 'Tingkat sudah dipakai, tidak bisa dihapus.');
+        }
         $tingkat->delete();
         return redirect()->route('admin.tingkat.index')->with('success', 'Tingkat dihapus.');
     }

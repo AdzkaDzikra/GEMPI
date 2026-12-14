@@ -9,7 +9,9 @@
 
     <div class="py-12">
         <div class="max-w-4xl mx-auto sm:px-6 lg:px-8 space-y-4">
-
+        @if (session('error'))
+            <div class="bg-red-100 text-red-800 p-3 rounded-md text-sm">{{ session('error') }}</div>
+        @endif
             @if (session('success'))
                 <div class="bg-green-100 text-green-800 px-4 py-3 rounded-md text-sm">
                     {{ session('success') }}
