@@ -15,6 +15,26 @@
             <x-text-input id="email" class="block mt-1 w-full" type="email" name="email" :value="old('email')" required autocomplete="username" />
             <x-input-error :messages="$errors->get('email')" class="mt-2" />
         </div>
+                <!-- NIM -->
+        <div class="mt-4">
+            <x-input-label for="nim" value="NIM" />
+            <x-text-input id="nim" class="block mt-1 w-full" type="text" name="nim" :value="old('nim')" required />
+            <x-input-error :messages="$errors->get('nim')" class="mt-2" />
+        </div>
+
+        <!-- Angkatan -->
+        <div class="mt-4">
+            <x-input-label for="angkatan" value="Angkatan" />
+            <x-text-input id="angkatan" class="block mt-1 w-full" type="number" name="angkatan" :value="old('angkatan', 2025)" required />
+            <x-input-error :messages="$errors->get('angkatan')" class="mt-2" />
+        </div>
+
+        <!-- Kelas -->
+        <div class="mt-4">
+            <x-input-label for="kelas" value="Kelas" />
+            <x-text-input id="kelas" class="block mt-1 w-full" type="text" name="kelas" :value="old('kelas')" placeholder="Pilkom C" required />
+            <x-input-error :messages="$errors->get('kelas')" class="mt-2" />
+        </div>
 
         <!-- Password -->
         <div class="mt-4">

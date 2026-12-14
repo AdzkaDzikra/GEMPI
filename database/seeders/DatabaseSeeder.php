@@ -29,7 +29,7 @@ class DatabaseSeeder extends Seeder
                 ]
             );
         }
-        foreach (['Akademik', 'Nonakademik', 'Pemrograman', 'Desain'] as $nama) {
+        foreach (['Akademik', 'Nonakademik', ] as $nama) {
             KategoriPrestasi::firstOrCreate(['nama' => $nama]);
         }
     }

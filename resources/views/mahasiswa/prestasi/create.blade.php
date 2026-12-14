@@ -15,7 +15,7 @@
                 </div>
             @endif
 
-            @foreach (['nama_lomba' => 'Nama Lomba', 'penyelenggara' => 'Penyelenggara', 'juara' => 'Juara (contoh: Juara 1)', 'pembimbing' => 'Pembimbing (boleh kosong)'] as $field => $label)
+            @foreach (['nama_lomba' => 'Nama Lomba', 'penyelenggara' => 'Penyelenggara', 'juara' => 'Juara (contoh: Juara 1)', 'pembimbing' => 'Pembimbing'] as $field => $label)
                 <div>
                     <x-input-label :for="$field" :value="$label" />
                     <x-text-input :id="$field" :name="$field" class="mt-1 block w-full" :value="old($field)" />

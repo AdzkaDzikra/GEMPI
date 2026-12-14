@@ -34,12 +34,22 @@ class RegisteredUserController extends Controller
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'string', 'lowercase', 'email', 'max:255', 'unique:'.User::class],
             'password' => ['required', 'confirmed', Rules\Password::defaults()],
+            'nim'      => ['required', 'string', 'max:20', 'unique:mahasiswas,nim'],
+            'angkatan' => ['required', 'integer', 'min:2000', 'max:2100'],
+            'kelas'    => ['required', 'string', 'max:20'],
         ]);
 
         $user = User::create([
             'name' => $request->name,
             'email' => $request->email,
             'password' => Hash::make($request->password),
+            
+        ]);
+        \App\Models\Mahasiswa::create([
+            'user_id'  => $user->id,
+            'nim'      => $request->nim,
+            'angkatan' => $request->angkatan,
+            'kelas'    => $request->kelas,
         ]);
 
         event(new Registered($user));

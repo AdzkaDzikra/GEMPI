@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Admin;
 use App\Http\Controllers\Controller;
 use App\Models\Mahasiswa;
 use App\Models\Prestasi;
+use App\Models\TingkatKejuaraan;
 use Illuminate\Http\Request;
 
 class RekapController extends Controller
@@ -12,8 +13,9 @@ class RekapController extends Controller
     public function index(Request $request)
     {
         return view('admin.rekap', [
-            'items' => $this->data($request),
-            'nim'   => Mahasiswa::pluck('nim', 'user_id'),
+            'items'         => $this->data($request),
+            'nim'           => Mahasiswa::pluck('nim', 'user_id'),
+            'daftarTingkat' => TingkatKejuaraan::orderBy('poin')->get(),
         ]);
     }
 
@@ -39,6 +41,7 @@ class RekapController extends Controller
             fclose($file);
         }, 'rekap-prestasi.csv');
     }
+
     public function pdf(Request $request)
     {
         return \Barryvdh\DomPDF\Facade\Pdf::loadView('admin.rekap-pdf', [
@@ -46,12 +49,20 @@ class RekapController extends Controller
             'nim'   => Mahasiswa::pluck('nim', 'user_id'),
         ])->setPaper('a4', 'landscape')->download('rekap-prestasi.pdf');
     }
-    
+
     private function data(Request $request)
     {
-        return Prestasi::with(['user', 'tingkat'])
+        $query = Prestasi::with(['user', 'tingkat'])
             ->when($request->status, fn ($q, $s) => $q->where('status', $s))
-            ->latest()
-            ->get();
+            ->when($request->tingkat, fn ($q, $t) => $q->where('tingkat_kejuaraan_id', $t));
+
+        // Tingkat tertinggi (poin terbesar) di atas
+        if ($request->urut === 'tingkat') {
+            $query->join('tingkat_kejuaraans', 'tingkat_kejuaraans.id', '=', 'prestasis.tingkat_kejuaraan_id')
+                ->orderByDesc('tingkat_kejuaraans.poin')
+                ->select('prestasis.*');
+        }
+
+        return $query->latest('prestasis.created_at')->get();
     }
 }

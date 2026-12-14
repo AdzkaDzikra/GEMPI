@@ -75,17 +75,24 @@ Route::middleware(['auth', 'role:kaprodi'])->prefix('kaprodi')->name('kaprodi.')
 
         return view('kaprodi.dashboard', compact('prestasi'));
     })->name('dashboard');
+    Route::get('rekap', [\App\Http\Controllers\Admin\RekapController::class, 'index'])->name('rekap');
+    Route::view('ekspor', 'kaprodi.ekspor')->name('ekspor');
+    Route::get('ekspor-excel', [\App\Http\Controllers\Admin\RekapController::class, 'ekspor'])->name('ekspor.csv');
+    Route::get('ekspor-pdf', [\App\Http\Controllers\Admin\RekapController::class, 'pdf'])->name('ekspor.pdf');
 });
 
 Route::middleware(['auth', 'role:mahasiswa'])->prefix('mahasiswa')->name('mahasiswa.')->group(function () {
-        Route::get('/dashboard', function () {
+            Route::get('/dashboard', function () {
         $prestasi = \App\Models\Prestasi::with('tingkat')
             ->where('user_id', auth()->id())
             ->latest()
             ->get();
 
-        return view('mahasiswa.dashboard', compact('prestasi'));
+        $mhs = \App\Models\Mahasiswa::where('user_id', auth()->id())->first();
+
+        return view('mahasiswa.dashboard', compact('prestasi', 'mhs'));
     })->name('dashboard');
+
 
     Route::resource('prestasi', \App\Http\Controllers\Mahasiswa\PrestasiController::class)
         ->except('show')

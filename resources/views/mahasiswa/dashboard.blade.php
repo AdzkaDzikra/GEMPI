@@ -7,7 +7,7 @@
 
         <div class="flex items-center justify-between bg-white shadow-sm rounded-lg p-6">
             <div>
-                <div class="font-semibold text-gray-800">Halo, {{ auth()->user()->name }}</div>
+                <div class="font-semibold text-gray-800">Halo, {{ auth()->user()->name }}{{ $mhs ? ' (' . $mhs->nim . ')' : '' }}</div>
                 <div class="text-sm text-gray-500">Punya prestasi baru? Laporkan beserta buktinya.</div>
             </div>
             <a href="{{ route('mahasiswa.prestasi.create') }}" class="bg-indigo-600 text-white px-4 py-2 rounded-md text-sm">+ Laporkan Prestasi</a>
