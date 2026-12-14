@@ -51,6 +51,9 @@ Route::middleware(['auth', 'role:admin'])->prefix('admin')->name('admin.')->grou
 
 Route::middleware(['auth', 'role:pembina'])->prefix('pembina')->name('pembina.')->group(function () {
     Route::get('/dashboard', fn () => view('pembina.dashboard'))->name('dashboard');
+    Route::get('verifikasi', [\App\Http\Controllers\Pembina\VerifikasiController::class, 'index'])->name('verifikasi.index');
+    Route::put('verifikasi/{prestasi}', [\App\Http\Controllers\Pembina\VerifikasiController::class, 'update'])->name('verifikasi.update');
+    Route::get('riwayat', [\App\Http\Controllers\Pembina\VerifikasiController::class, 'riwayat'])->name('riwayat');
 });
 
 Route::middleware(['auth', 'role:kaprodi'])->prefix('kaprodi')->name('kaprodi.')->group(function () {
